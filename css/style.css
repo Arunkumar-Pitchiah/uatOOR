@@ -1,0 +1,1526 @@
+/* ==========================================================================
+   OOR CENTER — 2026 ROYAL PREMIUM UI SYSTEM
+   COMPLETE MASTER GLOBAL CSS
+   ========================================================================== */
+
+:root{
+
+    /* =========================================================
+       CORE COLORS
+    ========================================================== */
+
+    --bg-primary:#05070D;
+    --bg-secondary:#0B1018;
+    --bg-tertiary:#121826;
+    --bg-card:#151D2B;
+
+    --surface-glass:rgba(255,255,255,0.05);
+
+    /* =========================================================
+       PREMIUM GOLD SYSTEM
+    ========================================================== */
+
+    --gold-main:#D4A95F;
+    --gold-light:#FFE9BF;
+    --gold-soft:#F3D7A4;
+    --gold-dark:#8B673A;
+
+    --gold-gradient:
+    linear-gradient(
+        135deg,
+        #FFF5D9 0%,
+        #F2D49A 25%,
+        #D4A95F 60%,
+        #9C713C 100%
+    );
+
+    /* =========================================================
+       TEXT COLORS
+    ========================================================== */
+
+    --text-primary:#FFFFFF;
+    --text-secondary:#E3E7F1;
+    --text-muted:#B2B9C8;
+
+    --heading-light:#FFFFFF;
+    --paragraph-light:#D7DCE8;
+    --card-text:#E9EDF6;
+
+    /* =========================================================
+       BORDERS
+    ========================================================== */
+
+    --border-soft:rgba(255,255,255,0.08);
+    --border-gold:rgba(212,169,95,0.28);
+
+    /* =========================================================
+       SHADOWS
+    ========================================================== */
+
+    --shadow-dark:
+    0 25px 70px rgba(0,0,0,0.55);
+
+    --shadow-gold:
+    0 15px 45px rgba(212,169,95,0.16);
+
+    --shadow-soft:
+    0 10px 25px rgba(0,0,0,0.22);
+
+    /* =========================================================
+       RADIUS
+    ========================================================== */
+
+    --radius-sm:14px;
+    --radius-md:22px;
+    --radius-lg:32px;
+    --radius-xl:44px;
+
+    /* =========================================================
+       TRANSITIONS
+    ========================================================== */
+
+    --transition-smooth:
+    all .55s cubic-bezier(.16,1,.3,1);
+
+    --transition-fast:
+    all .25s ease;
+
+    --container-width:1380px;
+
+    /* =========================================================
+       NAVBAR
+    ========================================================== */
+
+    --nav-height:92px;
+}
+
+/* ==========================================================================
+   RESET
+   ========================================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    padding-top:var(--nav-height);
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(212,169,95,0.08),
+    transparent 28%),
+
+    radial-gradient(circle at bottom right,
+    rgba(255,255,255,0.03),
+    transparent 18%),
+
+    linear-gradient(
+        180deg,
+        #05070D,
+        #09111D 45%,
+        #05070D
+    );
+
+    color:var(--text-primary);
+
+    font-family:'Montserrat',sans-serif;
+
+    overflow-x:hidden;
+
+    line-height:1.75;
+
+    -webkit-font-smoothing:antialiased;
+
+    text-rendering:optimizeLegibility;
+}
+
+/* ==========================================================================
+   PREMIUM GRID OVERLAY
+   ========================================================================== */
+
+body::before{
+
+    content:'';
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);
+
+    background-size:72px 72px;
+
+    pointer-events:none;
+
+    z-index:-2;
+
+    mask-image:
+    radial-gradient(circle at center,
+    black 40%,
+    transparent 90%);
+}
+
+/* ==========================================================================
+   GOLD AURORA EFFECT
+   ========================================================================== */
+
+body::after{
+
+    content:'';
+
+    position:fixed;
+
+    width:750px;
+    height:750px;
+
+    top:-240px;
+    right:-140px;
+
+    background:
+    radial-gradient(circle,
+    rgba(212,169,95,0.16),
+    transparent 70%);
+
+    filter:blur(55px);
+
+    z-index:-3;
+
+    animation:auroraMove 12s ease infinite alternate;
+}
+
+@keyframes auroraMove{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    100%{
+        transform:translateY(70px);
+    }
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+
+h1,h2,h3,h4,h5,h6,
+.nav-logo{
+
+    font-family:'Playfair Display',serif;
+
+    line-height:1.1;
+
+    letter-spacing:.5px;
+
+    color:var(--heading-light);
+}
+
+p{
+    color:var(--paragraph-light);
+}
+
+span,
+li,
+a{
+    color:inherit;
+}
+
+::selection{
+
+    background:var(--gold-main);
+
+    color:#000;
+}
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+/* ==========================================================================
+   CONTAINER
+   ========================================================================== */
+
+.container{
+
+    width:min(100% - 34px,var(--container-width));
+
+    margin-inline:auto;
+}
+
+/* ==========================================================================
+   PREMIUM NAVBAR
+   ========================================================================== */
+
+.navbar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    height:var(--nav-height);
+
+    z-index:9999;
+
+    display:flex;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(5,7,13,0.82),
+        rgba(5,7,13,0.56)
+    );
+
+    backdrop-filter:
+    blur(20px)
+    saturate(180%);
+
+    border-bottom:
+    1px solid rgba(255,255,255,0.05);
+
+    transition:
+    background .4s ease,
+    height .4s ease,
+    box-shadow .4s ease;
+}
+
+/* =========================================================
+   NAVBAR ON SCROLL
+========================================================== */
+
+.navbar.scrolled{
+
+    height:78px;
+
+    background:
+    rgba(5,7,13,0.72);
+
+    backdrop-filter:
+    blur(22px)
+    saturate(180%);
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.35);
+}
+
+/* =========================================================
+   NAVBAR CONTAINER
+========================================================== */
+
+.navbar .container{
+
+    width:min(100% - 42px,1380px);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+}
+
+/* =========================================================
+   LOGO
+========================================================== */
+
+.nav-logo{
+
+    font-size:1.95rem;
+
+    font-weight:800;
+
+    text-decoration:none;
+
+    color:#fff !important;
+
+    flex-shrink:0;
+}
+
+/* =========================================================
+   GOLD TEXT
+========================================================== */
+
+.text-gold{
+
+    background:var(--gold-gradient);
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+}
+
+/* =========================================================
+   NAVIGATION MENU
+========================================================== */
+
+.navbar-nav{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-left:auto;
+}
+
+/* =========================================================
+   NAV LINKS
+========================================================== */
+
+.nav-link{
+
+    position:relative;
+
+    color:#FFFFFF !important;
+
+    font-size:.76rem;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    padding:12px 10px !important;
+
+    transition:all .3s ease;
+}
+
+.nav-link::after{
+
+    content:'';
+
+    position:absolute;
+
+    left:10px;
+    bottom:4px;
+
+    width:0%;
+
+    height:2px;
+
+    border-radius:999px;
+
+    background:var(--gold-gradient);
+
+    transition:width .35s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after{
+
+    width:calc(100% - 20px);
+}
+
+.nav-link:hover,
+.nav-link.active{
+
+    color:var(--gold-light) !important;
+}
+
+/* =========================================================
+   CONTACT BUTTON
+========================================================== */
+
+.navbar .btn-outline-gold{
+
+    padding:
+    14px 30px !important;
+
+    margin-left:18px;
+
+    white-space:nowrap;
+
+    border-radius:999px;
+
+    flex-shrink:0;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+
+.hero-section,
+.inner-hero{
+
+    position:relative;
+
+    min-height:
+    calc(100vh - var(--nav-height));
+
+    overflow:hidden;
+}
+
+.hero-slide{
+
+    min-height:
+    calc(100vh - var(--nav-height));
+
+    background-size:cover;
+
+    background-position:center;
+
+    position:relative;
+}
+
+/* =========================================================
+   HERO OVERLAY FIX
+========================================================== */
+
+.hero-slide::before,
+.inner-hero::before{
+
+    content:'';
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(0,0,0,0.14),
+        rgba(5,7,13,0.82)
+    );
+}
+
+.hero-slide .container,
+.inner-hero .container{
+
+    position:relative;
+
+    z-index:5;
+}
+
+/* ==========================================================================
+   HERO TEXT
+   ========================================================================== */
+
+.hero-title{
+
+    font-size:
+    clamp(3.5rem,8vw,7rem);
+
+    line-height:.96;
+
+    font-weight:800;
+
+    margin-bottom:28px;
+}
+
+.hero-description{
+
+    max-width:760px;
+
+    font-size:1.08rem;
+
+    color:rgba(255,255,255,0.88);
+}
+
+/* ==========================================================================
+   GRADIENT TEXT
+   ========================================================================== */
+
+.gradient-text{
+
+    background:var(--gold-gradient);
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.btn-gold,
+.btn-outline-gold{
+
+    position:relative;
+
+    overflow:hidden;
+
+    isolation:isolate;
+
+    border-radius:999px;
+
+    padding:16px 36px;
+
+    font-size:.82rem;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    transition:var(--transition-smooth);
+
+    backdrop-filter:blur(14px);
+}
+
+.btn-gold::before,
+.btn-outline-gold::before{
+
+    content:'';
+
+    position:absolute;
+
+    inset:0;
+
+    transform:translateX(-120%);
+
+    background:
+    linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.45),
+        transparent
+    );
+
+    transition:.9s ease;
+}
+
+.btn-gold:hover::before,
+.btn-outline-gold:hover::before{
+
+    transform:translateX(130%);
+}
+
+.btn-gold{
+
+    background:var(--gold-gradient);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    color:#050505 !important;
+
+    box-shadow:var(--shadow-gold);
+}
+
+.btn-gold:hover{
+
+    transform:
+    translateY(-6px)
+    scale(1.02);
+
+    box-shadow:
+    0 25px 55px rgba(212,169,95,0.24);
+}
+
+.btn-outline-gold{
+
+    background:
+    rgba(255,255,255,0.03);
+
+    border:
+    1px solid rgba(212,169,95,0.30);
+
+    color:var(--gold-light);
+}
+
+.btn-outline-gold:hover{
+
+    background:var(--gold-gradient);
+
+    color:#000 !important;
+
+    transform:translateY(-6px);
+}
+
+/* ==========================================================================
+   SECTION SPACING
+   ========================================================================== */
+
+.section-padding{
+
+    position:relative;
+
+    padding:140px 0;
+}
+
+.bg-luxury-secondary{
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(255,255,255,0.015),
+        transparent
+    ),
+    var(--bg-secondary);
+}
+
+/* ==========================================================================
+   SECTION TITLES
+   ========================================================================== */
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:80px;
+}
+
+.section-title span{
+
+    display:inline-block;
+
+    margin-bottom:18px;
+
+    color:var(--gold-main);
+
+    text-transform:uppercase;
+
+    letter-spacing:4px;
+
+    font-size:.78rem;
+
+    font-weight:700;
+}
+
+.section-title h2{
+
+    font-size:
+    clamp(2.8rem,6vw,5rem);
+
+    font-weight:700;
+}
+
+.section-title p{
+
+    width:min(700px,100%);
+
+    margin:22px auto 0;
+
+    color:var(--paragraph-light);
+}
+
+/* ==========================================================================
+   LUXURY CARDS
+   ========================================================================== */
+
+.luxury-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:var(--radius-lg);
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(255,255,255,0.06),
+        rgba(255,255,255,0.025)
+    );
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(20px);
+
+    transition:var(--transition-smooth);
+
+    box-shadow:
+    0 14px 40px rgba(0,0,0,0.30);
+}
+
+.luxury-card::before{
+
+    content:'';
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle at top right,
+        rgba(212,169,95,0.14),
+        transparent 40%
+    );
+
+    opacity:0;
+
+    transition:var(--transition-smooth);
+}
+
+.luxury-card:hover{
+
+    transform:translateY(-14px);
+
+    border-color:
+    rgba(212,169,95,0.38);
+
+    box-shadow:
+    0 30px 70px rgba(0,0,0,0.46),
+    0 0 0 1px rgba(212,169,95,0.08);
+}
+
+.luxury-card:hover::before{
+    opacity:1;
+}
+
+.luxury-card h1,
+.luxury-card h2,
+.luxury-card h3,
+.luxury-card h4,
+.luxury-card h5{
+    color:#FFFFFF;
+}
+
+.luxury-card p{
+    color:#E3E7F1;
+}
+
+/* ==========================================================================
+   BADGES
+   ========================================================================== */
+
+.badge-gold{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:12px 20px;
+
+    border-radius:999px;
+
+    background:
+    rgba(212,169,95,0.08);
+
+    border:
+    1px solid rgba(212,169,95,0.25);
+
+    color:var(--gold-light);
+
+    font-size:.72rem;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    backdrop-filter:blur(12px);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+footer{
+
+    position:relative;
+
+    padding:110px 0 40px;
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(255,255,255,0.02),
+        transparent
+    ),
+    #04050A;
+
+    border-top:
+    1px solid rgba(212,169,95,0.10);
+}
+
+footer p,
+footer li,
+footer a{
+    color:#D9DEEA;
+}
+
+/* ==========================================================================
+   SOCIAL ICONS
+   ========================================================================== */
+
+.social-icon{
+
+    width:48px;
+    height:48px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:
+    rgba(255,255,255,0.05);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    color:#fff;
+
+    transition:var(--transition-smooth);
+
+    text-decoration:none;
+}
+
+.social-icon:hover{
+
+    background:var(--gold-gradient);
+
+    color:#000;
+
+    transform:
+    translateY(-6px)
+    rotate(5deg);
+}
+
+/* ==========================================================================
+   WHATSAPP FLOAT
+   ========================================================================== */
+
+.whatsapp-float{
+
+    position:fixed;
+
+    right:28px;
+    bottom:28px;
+
+    width:66px;
+    height:66px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #25D366,
+        #18B457
+    );
+
+    color:#fff;
+
+    font-size:30px;
+
+    z-index:1200;
+
+    text-decoration:none;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media(max-width:991px){
+
+    :root{
+        --nav-height:78px;
+    }
+
+    .navbar-collapse{
+
+        background:
+        rgba(5,7,13,0.96);
+
+        backdrop-filter:
+        blur(24px);
+
+        padding:24px;
+
+        border-radius:22px;
+
+        margin-top:18px;
+
+        border:
+        1px solid rgba(255,255,255,0.06);
+    }
+
+    .navbar-nav{
+        gap:6px;
+    }
+
+    .nav-link{
+        padding:14px 0 !important;
+    }
+
+    .navbar .btn-outline-gold{
+
+        width:100%;
+
+        margin:
+        18px 0 0 0;
+    }
+
+    .hero-title{
+        font-size:4rem;
+    }
+
+    .section-padding{
+        padding:100px 0;
+    }
+}
+
+@media(max-width:768px){
+
+    .hero-title{
+        font-size:3rem;
+    }
+
+    .section-padding{
+        padding:80px 0;
+    }
+
+    .btn-gold,
+    .btn-outline-gold{
+
+        width:100%;
+
+        justify-content:center;
+
+        text-align:center;
+    }
+
+    .whatsapp-float{
+
+        width:58px;
+        height:58px;
+
+        font-size:26px;
+    }
+}
+
+@media(max-width:480px){
+
+    .hero-title{
+        font-size:2.4rem;
+    }
+
+    .section-title h2{
+        font-size:2rem;
+    }
+
+    .nav-logo{
+        font-size:1.5rem;
+    }
+
+    .container{
+
+        width:
+        min(100% - 24px,
+        var(--container-width));
+    }
+}
+
+/* ==========================================================================
+   GLOBAL TEXT VISIBILITY FIX SYSTEM — 2026
+   ADD THIS AT THE VERY END OF CSS
+   ========================================================================== */
+
+/* =========================================================
+   GLOBAL TEXT FIX
+========================================================== */
+
+body,
+section,
+div,
+.container,
+.row,
+.col,
+.card,
+.card-body,
+.luxury-card,
+footer,
+header,
+main{
+
+    color: #F4F7FD;
+}
+
+/* =========================================================
+   HEADINGS
+========================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+
+    color: #FFFFFF !important;
+
+    text-shadow:
+    0 2px 12px rgba(0,0,0,0.28);
+}
+
+/* =========================================================
+   PARAGRAPHS
+========================================================== */
+
+p{
+
+    color: #DCE3EF !important;
+}
+
+/* =========================================================
+   SMALL TEXT
+========================================================== */
+
+small,
+span,
+li{
+
+    color: #D6DDEA;
+}
+
+/* =========================================================
+   LINKS
+========================================================== */
+
+a{
+
+    color: inherit;
+
+    text-decoration: none;
+}
+
+/* =========================================================
+   MUTED TEXT FIX
+========================================================== */
+
+.text-muted,
+.text-secondary,
+.text-dark,
+.text-black,
+.text-body,
+.text-body-secondary{
+
+    color: #C9D2E2 !important;
+}
+
+/* =========================================================
+   BOOTSTRAP FIXES
+========================================================== */
+
+.bg-dark .text-dark,
+.bg-black .text-dark,
+.bg-secondary .text-dark,
+.bg-dark .text-muted,
+.bg-black .text-muted{
+
+    color: #E7EDF8 !important;
+}
+
+/* =========================================================
+   CARD TEXT FIX
+========================================================== */
+
+.card,
+.card-body,
+.luxury-card,
+.glass,
+.bg-card{
+
+    color: #EEF3FB;
+}
+
+.card p,
+.card-body p,
+.luxury-card p{
+
+    color: #DDE5F2 !important;
+}
+
+.card h1,
+.card h2,
+.card h3,
+.card h4,
+.card h5,
+.luxury-card h1,
+.luxury-card h2,
+.luxury-card h3,
+.luxury-card h4,
+.luxury-card h5{
+
+    color: #FFFFFF !important;
+}
+
+/* =========================================================
+   SECTION FIXES
+========================================================== */
+
+.section-title p,
+.hero-description,
+.inner-hero p{
+
+    color: #E1E7F2 !important;
+}
+
+/* =========================================================
+   NAVBAR FIX
+========================================================== */
+
+.navbar,
+.navbar *{
+
+    color: #FFFFFF;
+}
+
+.nav-link{
+
+    color: #FFFFFF !important;
+}
+
+.nav-link:hover,
+.nav-link.active{
+
+    color: #FFE9BF !important;
+}
+
+/* =========================================================
+   BUTTON TEXT FIX
+========================================================== */
+
+.btn,
+button{
+
+    color: inherit;
+}
+
+.btn-gold{
+
+    color: #050505 !important;
+}
+
+.btn-outline-gold{
+
+    color: #FFE9BF !important;
+}
+
+.btn-outline-gold:hover{
+
+    color: #000 !important;
+}
+
+/* =========================================================
+   FOOTER FIX
+========================================================== */
+
+footer,
+footer p,
+footer li,
+footer a,
+footer span{
+
+    color: #DCE3EF !important;
+}
+
+footer h1,
+footer h2,
+footer h3,
+footer h4,
+footer h5{
+
+    color: #FFFFFF !important;
+}
+
+/* =========================================================
+   FORM FIXES
+========================================================== */
+
+input,
+textarea,
+select{
+
+    color: #FFFFFF !important;
+
+    background:
+    rgba(255,255,255,0.04) !important;
+
+    border:
+    1px solid rgba(255,255,255,0.08) !important;
+}
+
+input::placeholder,
+textarea::placeholder{
+
+    color: #B8C3D6 !important;
+}
+
+/* =========================================================
+   DROPDOWN FIX
+========================================================== */
+
+.dropdown-menu{
+
+    background:
+    rgba(10,14,22,0.96) !important;
+
+    backdrop-filter:
+    blur(20px);
+
+    border:
+    1px solid rgba(255,255,255,0.06);
+}
+
+.dropdown-item{
+
+    color: #E8EDF8 !important;
+}
+
+.dropdown-item:hover{
+
+    background:
+    rgba(212,169,95,0.10) !important;
+
+    color: #FFFFFF !important;
+}
+
+/* =========================================================
+   TABLE FIX
+========================================================== */
+
+table,
+tr,
+td,
+th{
+
+    color: #EEF3FB !important;
+}
+
+/* =========================================================
+   OVERLAY FIX
+========================================================== */
+
+.hero-slide::before,
+.inner-hero::before{
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(0,0,0,0.16),
+        rgba(5,7,13,0.80)
+    ) !important;
+}
+
+/* =========================================================
+   EXTRA DARK SECTION FIX
+========================================================== */
+
+.bg-dark,
+.bg-black,
+.bg-secondary,
+.bg-luxury-secondary{
+
+    color: #E9EEF8 !important;
+}
+
+.bg-dark p,
+.bg-black p,
+.bg-secondary p,
+.bg-luxury-secondary p{
+
+    color: #DCE3EF !important;
+}
+
+/* =========================================================
+   GLASS EFFECT TEXT FIX
+========================================================== */
+
+.glass,
+.surface-glass{
+
+    color: #EEF3FB !important;
+}
+
+/* =========================================================
+   ICON FIX
+========================================================== */
+
+i,
+svg{
+
+    color: inherit;
+}
+
+/* =========================================================
+   GOLD TEXT BOOST
+========================================================== */
+
+.text-gold,
+.gradient-text{
+
+    filter:
+    drop-shadow(0 2px 10px rgba(212,169,95,0.20));
+}
+
+/* =========================================================
+   MOBILE READABILITY
+========================================================== */
+
+@media(max-width:768px){
+
+    p,
+    li,
+    span{
+
+        color: #E3E9F4 !important;
+    }
+
+    .hero-description{
+
+        color: #F1F5FC !important;
+    }
+}
+/* =========================================================
+   PREMIUM FORM FIX — FINAL
+   ADD THIS AT VERY END OF CSS
+========================================================== */
+
+.premium-input,
+.form-control,
+.form-select{
+
+    background:
+    rgba(255,255,255,0.06) !important;
+
+    border:
+    1px solid rgba(255,255,255,0.10) !important;
+
+    color:
+    #FFFFFF !important;
+
+    min-height:58px;
+
+    border-radius:18px !important;
+
+    padding:
+    16px 20px !important;
+
+    font-size:.95rem !important;
+
+    box-shadow:none !important;
+
+    transition:
+    all .35s ease !important;
+
+    backdrop-filter:
+    blur(10px);
+}
+
+/* =========================================================
+   TEXTAREA
+========================================================== */
+
+textarea.premium-input,
+textarea.form-control{
+
+    min-height:160px;
+
+    resize:none;
+}
+
+/* =========================================================
+   PLACEHOLDER
+========================================================== */
+
+.premium-input::placeholder,
+.form-control::placeholder{
+
+    color:
+    #AEB9CC !important;
+
+    opacity:1;
+}
+
+/* =========================================================
+   FOCUS EFFECT
+========================================================== */
+
+.premium-input:focus,
+.form-control:focus,
+.form-select:focus{
+
+    background:
+    rgba(255,255,255,0.08) !important;
+
+    color:
+    #FFFFFF !important;
+
+    border:
+    1px solid rgba(212,169,95,0.55) !important;
+
+    box-shadow:
+    0 0 0 4px rgba(212,169,95,0.12),
+    0 10px 30px rgba(0,0,0,0.22) !important;
+
+    outline:none !important;
+}
+
+/* =========================================================
+   LABEL FIX
+========================================================== */
+
+.form-label{
+
+    color:
+    #F3F6FD !important;
+
+    font-weight:600;
+
+    margin-bottom:10px;
+}
+
+/* =========================================================
+   AUTOFILL FIX
+========================================================== */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill{
+
+    -webkit-text-fill-color:#FFFFFF !important;
+
+    transition:
+    background-color 9999s ease-in-out 0s;
+
+    box-shadow:
+    0 0 0px 1000px rgba(255,255,255,0.06) inset !important;
+}
+
+/* =========================================================
+   FIX BOOTSTRAP DISABLED LOOK
+========================================================== */
+
+.form-control:disabled,
+.form-control[readonly]{
+
+    background:
+    rgba(255,255,255,0.04) !important;
+
+    opacity:1 !important;
+
+    color:#FFFFFF !important;
+}
